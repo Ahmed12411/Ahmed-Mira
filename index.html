@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmed &amp; Amira Engagement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
+<script>document.documentElement.classList.add('js','locked');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- shared illustrations -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sprig" viewBox="0 0 120 200">
+      <g fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 196C58 152 67 112 60 72C56 46 62 26 60 12"/>
+        <g fill="currentColor" fill-opacity=".1">
+          <path d="M59 156C42 152 30 140 26 124C42 126 55 138 59 156Z"/>
+          <path d="M61 134C78 130 90 118 94 102C78 104 65 116 61 134Z"/>
+          <path d="M59 108C44 104 34 94 31 80C45 82 56 94 59 108Z"/>
+          <path d="M60 86C74 82 84 74 87 60C73 62 63 72 60 86Z"/>
+          <path d="M60 62C50 58 43 51 41 41C51 43 58 51 60 62Z"/>
+          <path d="M60 48C68 45 74 39 75 31C67 33 62 39 60 48Z"/>
+        </g>
+        <g stroke-width=".45">
+          <path d="M59 156L32 129"/><path d="M61 134L88 107"/><path d="M59 108L35 85"/><path d="M60 86L82 65"/>
+        </g>
+        <ellipse cx="60" cy="9" rx="3.6" ry="7" fill="currentColor" fill-opacity=".15"/>
+      </g>
+    </symbol>
+    <symbol id="blossom" viewBox="-12 -12 24 24">
+      <g fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width=".7">
+        <ellipse cx="0" cy="-5.4" rx="2.7" ry="4.7"/>
+        <ellipse cx="0" cy="-5.4" rx="2.7" ry="4.7" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-5.4" rx="2.7" ry="4.7" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-5.4" rx="2.7" ry="4.7" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-5.4" rx="2.7" ry="4.7" transform="rotate(288)"/>
+      </g>
+      <circle r="1.3" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<template id="tpl-divider">
+  <svg class="divider" viewBox="0 0 240 20" aria-hidden="true">
+    <line x1="0" y1="10" x2="98" y2="10"/>
+    <use href="#blossom" x="108" y="0" width="24" height="20"/>
+    <line x1="142" y1="10" x2="240" y2="10"/>
+  </svg>
+</template>
+
+<!-- envelope opening screen -->
+<div class="intro" id="intro" role="dialog" aria-label="Engagement invitation">
+  <div class="intro-inner">
+    <p class="intro-note">You are cordially invited</p>
+    <div class="env-wrap">
+      <div class="env" id="env">
+        <div class="env-body"></div>
+        <div class="card" aria-hidden="true">
+          <div class="card-names"><span data-bind="first"></span> &amp; <span data-bind="second"></span><small>Engagement</small></div>
+        </div>
+        <div class="pocket-wrap"><div class="pocket"></div></div>
+        <svg class="flap-line" viewBox="0 0 100 68.5" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,37 100,0"/></svg>
+        <div class="flap">
+          <div class="face front"></div>
+          <div class="face back"></div>
+        </div>
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="wax" cx="36%" cy="30%" r="80%">
+                <stop offset="0" stop-color="#EEDDB8"/>
+                <stop offset=".5" stop-color="#C9A96F"/>
+                <stop offset="1" stop-color="#9A7B45"/>
+              </radialGradient>
+              <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/>
+                <feDisplacementMap in="SourceGraphic" scale="6"/>
+              </filter>
+            </defs>
+            <circle cx="50" cy="50" r="41" fill="url(#wax)" filter="url(#rough)"/>
+            <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,248,228,.6)" stroke-width=".9"/>
+            <circle cx="50" cy="50" r="33.5" fill="none" stroke="rgba(110,80,30,.25)" stroke-width=".7"/>
+          </svg>
+          <span class="seal-text"><span data-bind="initialFirst"></span><i>&amp;</i><span data-bind="initialSecond"></span></span>
+        </div>
+      </div>
+    </div>
+    <button class="btn intro-btn" id="open-btn" type="button">Open Your Invitation</button>
+  </div>
+</div>
+
+<!-- music toggle -->
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Play music" hidden>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<main id="page">
+
+  <!-- main invitation -->
+  <header class="hero" id="top">
+    <svg class="flora flora-l float" viewBox="0 0 120 200" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="flora flora-r float d2" viewBox="0 0 120 200" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap hero-inner">
+      <p class="label hero-item" style="--hd:.1s">Together with our families</p>
+      <p class="lede hero-item" style="--hd:.35s">We joyfully invite you to celebrate our engagement</p>
+      <h1 class="names hero-item" style="--hd:.6s">
+        <span data-bind="first"></span>
+        <span class="amp">&amp;</span>
+        <span data-bind="second"></span>
+      </h1>
+      <div class="hero-item" data-divider style="--hd:.9s"></div>
+      <p class="label gold hero-item" style="--hd:1.1s">Engagement Celebration</p>
+      <p class="date-line hero-item" data-bind="dateShort" style="--hd:1.3s"></p>
+      <p class="hero-quote hero-item" style="--hd:1.55s">Two hearts, one beautiful story and a lifetime of love waiting to unfold</p>
+      <button class="cue hero-item" id="cue" type="button" aria-label="Scroll to event details" style="--hd:1.85s"><span></span></button>
+    </div>
+  </header>
+
+  <!-- our special day -->
+  <section class="section tint" id="day">
+    <div class="wrap center">
+      <p class="eyebrow" data-reveal>Save the date</p>
+      <h2 class="h2" data-reveal style="--d:.1s">Our Special Day</h2>
+      <div data-divider data-reveal style="--d:.2s"></div>
+      <dl class="facts" data-reveal style="--d:.25s">
+        <div><dt>Date</dt><dd data-bind="dateLong"></dd></div>
+        <div><dt>Time</dt><dd data-bind="time"></dd></div>
+        <div><dt>Venue</dt><dd><span data-bind="venue"></span><small data-bind="address"></small></dd></div>
+      </dl>
+      <div class="countdown" id="countdown" role="timer" aria-label="Time remaining until the celebration" data-reveal style="--d:.35s">
+        <div class="unit"><span class="num" id="cd-d">00</span><span class="cap">Days</span></div>
+        <div class="unit"><span class="num" id="cd-h">00</span><span class="cap">Hours</span></div>
+        <div class="unit"><span class="num" id="cd-m">00</span><span class="cap">Minutes</span></div>
+        <div class="unit"><span class="num" id="cd-s">00</span><span class="cap">Seconds</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- location -->
+  <section class="section" id="location">
+    <svg class="flora float d3" style="right:-1.5rem;top:3rem;width:6rem;opacity:.4;--r:20deg;transform:rotate(20deg)" viewBox="0 0 120 200" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="wrap center">
+      <svg class="pin" viewBox="0 0 46 58" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true" data-reveal>
+        <path d="M23 55C23 55 5 35.5 5 22.5C5 12.8 12.9 5 23 5s18 7.8 18 17.5C41 35.5 23 55 23 55Z"/>
+        <circle cx="23" cy="22" r="6.5"/>
+        <circle cx="23" cy="22" r="1.6" fill="currentColor" stroke="none"/>
+      </svg>
+      <p class="eyebrow" data-reveal style="--d:.05s">Location</p>
+      <h2 class="venue-name" data-reveal style="--d:.1s" data-bind="venue"></h2>
+      <p class="venue-addr" data-reveal style="--d:.15s" data-bind="address"></p>
+      <p class="venue-addr-ar" lang="ar" dir="rtl" data-reveal style="--d:.18s">كافيه بيروت — شارع عزبة علي باشا، متفرع من شارع الثورة، مركز مغاغة، المنيا</p>
+      <div class="map-actions" data-reveal style="--d:.22s">
+        <a class="btn" id="directions" href="#" target="_blank" rel="noopener">Get Directions</a>
+        <a class="map-link" id="apple-link" href="#" target="_blank" rel="noopener">Open in Apple Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- closing -->
+  <section class="closing" id="closing">
+    <div class="wrap">
+      <svg class="closing-sprig" id="closing-sprig" viewBox="0 0 120 200" aria-hidden="true">
+        <path class="stem draw" pathLength="1" d="M60 196C58 152 67 112 60 72C56 46 62 26 60 12"/>
+        <g class="bloom">
+          <path class="leaf" d="M59 156C42 152 30 140 26 124C42 126 55 138 59 156Z"/>
+          <path class="leaf" d="M61 134C78 130 90 118 94 102C78 104 65 116 61 134Z"/>
+          <path class="leaf" d="M59 108C44 104 34 94 31 80C45 82 56 94 59 108Z"/>
+          <path class="leaf" d="M60 86C74 82 84 74 87 60C73 62 63 72 60 86Z"/>
+          <path class="leaf" d="M60 62C50 58 43 51 41 41C51 43 58 51 60 62Z"/>
+          <path class="leaf" d="M60 48C68 45 74 39 75 31C67 33 62 39 60 48Z"/>
+          <ellipse class="leaf" cx="60" cy="9" rx="3.6" ry="7"/>
+        </g>
+      </svg>
+      <p class="closing-quote fade-slow" data-reveal>We can't wait to celebrate this special moment with you.</p>
+      <p class="closing-sign fade-slow" data-reveal style="--d:.5s"><span data-bind="first"></span> &amp; <span data-bind="second"></span></p>
+    </div>
+  </section>
+  <footer class="foot"><span data-bind="dateShort"></span></footer>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
